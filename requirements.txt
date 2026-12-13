@@ -1,0 +1,4 @@
+numpy>=1.24
+numba>=0.58  # optional: compiled LIF kernel
+matplotlib>=3.7  # plots only
+pytest>=7  # tests only

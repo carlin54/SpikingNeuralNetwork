@@ -132,3 +132,11 @@ dmypy.json
 .pyre/
 
 
+
+# project
+.venv/
+data/
+logs/
+.idea/
+.pytest_cache/
+results/*.npz
