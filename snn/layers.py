@@ -27,6 +27,12 @@ charge between spikes; Lee et al. correct for that with
 where ``gamma`` is the neuron's spike count and ``t_k`` are its spike times.
 Neurons that never fired get zero gradient.
 
+One addition to the paper: a neuron fires at most once per timestep, so its
+count is capped at ``T``. A neuron that fired on every step is saturated:
+more input current cannot raise its count, so it also gets zero gradient.
+Without this, training drives the deeper layers into firing on every step
+and accuracy collapses (the spiking LeNet stalled around 70% on MNIST).
+
 So the forward pass simulates the network timestep by timestep, and the
 backward pass runs once per sample on spike counts. Each layer only keeps
 time-summed quantities for the backward pass.
@@ -104,7 +110,7 @@ class LIF(Layer):
             spikes, n_spikes, leak_sum = self._forward_numpy(current, decay, train)
         self.count = n_spikes
         if train:
-            self.dadnet = self._spike_count_derivative(n_spikes, leak_sum)
+            self.dadnet = self._spike_count_derivative(n_spikes, leak_sum, current.shape[0])
         return spikes
 
     def _forward_numba(self, current, decay, train):
@@ -141,13 +147,14 @@ class LIF(Layer):
             n_spikes += spike
         return spikes, n_spikes, leak_sum
 
-    def _spike_count_derivative(self, n_spikes, leak_sum):
-        """da/dnet = (1/v_th)(1 + eps) for neurons that fired, else 0."""
+    def _spike_count_derivative(self, n_spikes, leak_sum, T):
+        """da/dnet = (1/v_th)(1 + eps) for neurons that fired but not every step, else 0."""
         fired = n_spikes > 0
+        active = fired & (n_spikes < T)  # a saturated neuron cannot fire more
         eps = np.zeros_like(n_spikes)
         if self.tau:
             eps[fired] = -leak_sum[fired] / (self.tau * n_spikes[fired])
-        return np.where(fired, (1.0 + eps) / self.v_th, 0.0).astype(FLOAT)
+        return np.where(active, (1.0 + eps) / self.v_th, 0.0).astype(FLOAT)
 
     def backward(self, g):
         return g * self.dadnet

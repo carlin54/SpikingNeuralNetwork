@@ -148,3 +148,15 @@ def test_lee_derivative_formula():
     expected = 1.0 + (-(1 / 2) * (1 / 10) * math.exp(-3 / 10))
     assert lif.count[0] == 2
     assert np.isclose(lif.dadnet[0], expected, rtol=1e-5)
+
+
+def test_silent_and_saturated_neurons_get_no_gradient():
+    """Neuron 0 never fires, 1 fires some steps, 2 fires every step (count capped at T)."""
+    lif = LIF(v_th=1.0, tau=None)
+    lif.engine = "numpy"
+    current = np.zeros((4, 3), dtype=np.float32)
+    current[:, 1] = 0.5
+    current[:, 2] = 5.0
+    lif.forward(current, train=True)
+    np.testing.assert_array_equal(lif.count, [0, 2, 4])
+    np.testing.assert_array_equal(lif.dadnet, [0.0, 1.0, 0.0])
