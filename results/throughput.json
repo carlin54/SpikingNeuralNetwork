@@ -1,0 +1,55 @@
+{
+  "machine": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "cpus": 32,
+    "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+    "load_avg_1m_at_start": 24.99853515625,
+    "load_avg_1m_at_end": 21.75927734375
+  },
+  "results": [
+    {
+      "impl": "legacy (2020)",
+      "T": 10,
+      "batch": 2,
+      "infer_samples_per_s": 1.6859332434272225,
+      "train_samples_per_s": null
+    },
+    {
+      "impl": "rewrite (numpy)",
+      "T": 10,
+      "batch": 64,
+      "infer_samples_per_s": 384.86350594425187,
+      "train_samples_per_s": 180.0540004437598
+    },
+    {
+      "impl": "rewrite (numba)",
+      "T": 10,
+      "batch": 64,
+      "infer_samples_per_s": 273.68022649341367,
+      "train_samples_per_s": 211.449224180825
+    },
+    {
+      "impl": "legacy (2020)",
+      "T": 20,
+      "batch": 2,
+      "infer_samples_per_s": 0.8423788351742064,
+      "train_samples_per_s": null
+    },
+    {
+      "impl": "rewrite (numpy)",
+      "T": 20,
+      "batch": 64,
+      "infer_samples_per_s": 218.17326356298776,
+      "train_samples_per_s": 166.88373329377612
+    },
+    {
+      "impl": "rewrite (numba)",
+      "T": 20,
+      "batch": 64,
+      "infer_samples_per_s": 209.22684228388115,
+      "train_samples_per_s": 140.65510369495902
+    }
+  ]
+}

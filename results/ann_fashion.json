@@ -1,0 +1,95 @@
+{
+  "config": {
+    "dataset": "fashion",
+    "model": "ann",
+    "T": 20,
+    "tau": 20.0,
+    "epochs": 10,
+    "batch": 64,
+    "lr": 0.001,
+    "lr_drop": [
+      8
+    ],
+    "dropout": 0.2,
+    "seed": 0,
+    "limit": 0,
+    "out": "results/ann_fashion.json",
+    "save": ""
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.5412063735888711,
+      "train_acc": 0.8024166666666667,
+      "test_acc": 0.8616,
+      "epoch_seconds": 122.51646870200057
+    },
+    {
+      "epoch": 2,
+      "loss": 0.357741435191461,
+      "train_acc": 0.8703833333333333,
+      "test_acc": 0.8859,
+      "epoch_seconds": 144.75658403499983
+    },
+    {
+      "epoch": 3,
+      "loss": 0.3121511021863296,
+      "train_acc": 0.88715,
+      "test_acc": 0.8893,
+      "epoch_seconds": 85.70341836899752
+    },
+    {
+      "epoch": 4,
+      "loss": 0.285554776528179,
+      "train_acc": 0.8957833333333334,
+      "test_acc": 0.8933,
+      "epoch_seconds": 58.81295692099957
+    },
+    {
+      "epoch": 5,
+      "loss": 0.26623400642292333,
+      "train_acc": 0.9034166666666666,
+      "test_acc": 0.9,
+      "epoch_seconds": 56.33201148300577
+    },
+    {
+      "epoch": 6,
+      "loss": 0.2507977182311671,
+      "train_acc": 0.9084666666666666,
+      "test_acc": 0.9016,
+      "epoch_seconds": 75.93800806000218
+    },
+    {
+      "epoch": 7,
+      "loss": 0.23765045488630532,
+      "train_acc": 0.91375,
+      "test_acc": 0.9049,
+      "epoch_seconds": 80.53344071200263
+    },
+    {
+      "epoch": 8,
+      "loss": 0.2035333625495688,
+      "train_acc": 0.9251666666666667,
+      "test_acc": 0.9145,
+      "epoch_seconds": 78.18934294700011
+    },
+    {
+      "epoch": 9,
+      "loss": 0.19505909189327694,
+      "train_acc": 0.9274833333333333,
+      "test_acc": 0.9156,
+      "epoch_seconds": 67.1800006630001
+    },
+    {
+      "epoch": 10,
+      "loss": 0.19081042247460978,
+      "train_acc": 0.9294,
+      "test_acc": 0.9163,
+      "epoch_seconds": 115.38744412300002
+    }
+  ],
+  "final": {
+    "acc": 0.9163
+  },
+  "params": 187500
+}

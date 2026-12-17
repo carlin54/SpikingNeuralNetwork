@@ -12,7 +12,14 @@ kept unchanged in [`legacy/main.py`](legacy/main.py) as the "before". The
 `snn/` package is the rewrite: about 750 lines, tested, and benchmarked
 against both the original and a conventional network.
 
-<!-- RESULTS_SUMMARY -->
+| | MNIST | Fashion-MNIST |
+|---|---|---|
+| Spiking LeNet-5, T=20 | **98.92%** | **85.83%** |
+| Same network as a ReLU ANN | 99.49% | 91.63% |
+| Gap | 0.57 pts | 5.80 pts |
+
+Inference is about **260× faster** than the 2020 code (218 vs 0.84 images/s at
+T=20), and unlike the 2020 code it trains.
 
 ## What a spiking neuron does
 
@@ -63,7 +70,71 @@ stalled at about 70% on MNIST. Giving saturated neurons zero gradient fixed it.
 
 ## Results
 
-<!-- RESULTS -->
+All numbers come from `run_all.sh`: one seed, 10 epochs, Adam (lr 1e-3,
+dropped ×0.1 at epoch 8), batch 64, dropout 0.2, Poisson input, τ=20 steps.
+The spiking net and the ANN share the topology
+28×28-20C5-P2-50C5-P2-200-10 (187,500 weights); the ANN swaps each LIF layer
+for ReLU and runs one analog step. Hardware: AMD Ryzen 9 5950X (16 cores),
+WSL2, CPU only. **The machine was shared with other heavy jobs throughout**
+(1-minute load average 20 to 60 on 32 threads), so wall-clock times are
+pessimistic and noisy; accuracies are unaffected.
+
+### Accuracy vs a conventional network
+
+![Test accuracy per epoch](docs/img/training_curves.png)
+
+On MNIST the spiking net lands within 0.6 points of the ANN. On
+Fashion-MNIST the gap is 5.8 points, which is the more honest picture: rate
+coding with 20 noisy Poisson samples per pixel throws away the fine texture
+that separates shirts from T-shirts and pullovers from coats. Training is also
+slow: each spiking epoch took 7 to 60 minutes here versus 1 to 4 for the ANN.
+
+### Accuracy vs simulation length
+
+![Accuracy vs timesteps](docs/img/accuracy_vs_timesteps.png)
+
+The network was trained at T=20 but can be run for any number of steps. This
+is the one real knob a spiking net gives you: answer early with less
+confidence, or wait. On MNIST it already scores 97.5% after 4 steps and 98.7%
+after 10; past 20 steps there is almost nothing left to gain.
+
+### Spike sparsity and synaptic operations
+
+![Firing rate per layer](docs/img/firing_rates.png)
+
+![Synaptic operations vs ANN MACs](docs/img/synaptic_ops.png)
+
+The pitch for spiking nets is that an event-driven chip only does work when a
+spike arrives, and that work is an accumulate rather than a multiply-accumulate.
+The blunt result: **this network is not sparse enough for that to win at T=20.**
+The deeper layers fire on 65 to 70% of steps, so a full T=20 pass costs 11.4M
+accumulates per MNIST image against 2.05M MACs for the ANN, 5.6× more
+operations. An accumulate is roughly 5× cheaper than a multiply-accumulate in
+silicon, so at T=20 that is about break-even. The case improves at short
+windows: at T=4 the spiking net uses 1.9M accumulates (fewer operations than
+the ANN, all of them cheaper) for 97.5% on MNIST. Training for sparsity
+(a spike-count penalty) is the obvious next step and is not done here.
+
+### Speed vs the 2020 code
+
+![Throughput](docs/img/throughput.png)
+
+| Implementation | T=10 infer | T=20 infer | T=20 train |
+|---|---|---|---|
+| legacy (2020) | 1.7 /s | 0.84 /s | cannot train |
+| rewrite, NumPy | 385 /s | 218 /s | 167 /s |
+| rewrite, Numba | 274 /s | 209 /s | 141 /s |
+
+The rewrite is two to three orders of magnitude faster because the 2020 code
+looped over every neuron and every kernel position in Python; the rewrite
+turns each convolution into one matrix multiply over all timesteps and
+samples at once, and only the neuron update loops over time. The
+Numba kernel was meant to be faster still and **isn't**: the LIF update is
+memory-bound and only about a fifth of a training step
+(`benchmarks/profile_layers.py`); the two convolutions and the backward pass
+take most of the rest.
+It stays because it shows the neuron loop written the textbook way, and a
+test pins it to the NumPy version.
 
 ## Layout
 

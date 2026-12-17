@@ -1,0 +1,104 @@
+{
+  "config": {
+    "dataset": "fashion",
+    "model": "snn",
+    "T": 20,
+    "tau": 20.0,
+    "epochs": 10,
+    "batch": 64,
+    "lr": 0.001,
+    "lr_drop": [
+      8
+    ],
+    "dropout": 0.2,
+    "seed": 0,
+    "limit": 0,
+    "out": "results/snn_fashion.json",
+    "save": "results/snn_fashion.npz"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.7224163901704207,
+      "train_acc": 0.7302833333333333,
+      "test_acc": 0.7875,
+      "epoch_seconds": 754.7833265860027
+    },
+    {
+      "epoch": 2,
+      "loss": 0.5473619415434693,
+      "train_acc": 0.7905,
+      "test_acc": 0.7999,
+      "epoch_seconds": 805.6005147020041
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5000842539772296,
+      "train_acc": 0.8102833333333334,
+      "test_acc": 0.8175,
+      "epoch_seconds": 481.4315324709969
+    },
+    {
+      "epoch": 4,
+      "loss": 0.4711783748191557,
+      "train_acc": 0.8228333333333333,
+      "test_acc": 0.8351,
+      "epoch_seconds": 657.4914128899982
+    },
+    {
+      "epoch": 5,
+      "loss": 0.45148976645998357,
+      "train_acc": 0.8310166666666666,
+      "test_acc": 0.836,
+      "epoch_seconds": 501.21421636299783
+    },
+    {
+      "epoch": 6,
+      "loss": 0.4372682098640816,
+      "train_acc": 0.8376,
+      "test_acc": 0.8481,
+      "epoch_seconds": 456.01249312300206
+    },
+    {
+      "epoch": 7,
+      "loss": 0.425116012329613,
+      "train_acc": 0.8402333333333334,
+      "test_acc": 0.848,
+      "epoch_seconds": 415.83208268399903
+    },
+    {
+      "epoch": 8,
+      "loss": 0.3935337366897668,
+      "train_acc": 0.8541666666666666,
+      "test_acc": 0.8568,
+      "epoch_seconds": 467.7336210239955
+    },
+    {
+      "epoch": 9,
+      "loss": 0.3895926162886467,
+      "train_acc": 0.8547166666666667,
+      "test_acc": 0.856,
+      "epoch_seconds": 392.50166788500064
+    },
+    {
+      "epoch": 10,
+      "loss": 0.3878766385191031,
+      "train_acc": 0.8559333333333333,
+      "test_acc": 0.8583,
+      "epoch_seconds": 385.74217533300543
+    }
+  ],
+  "final": {
+    "acc": 0.8583,
+    "firing_rate_per_layer": [
+      0.3488522469997407,
+      0.3658696806430817,
+      0.6544534301757812,
+      0.6884482264518739,
+      0.2819185495376587
+    ],
+    "sops_per_sample": 15574458.910481576,
+    "ann_macs_per_sample": 2050000.0
+  },
+  "params": 187500
+}

@@ -1,0 +1,95 @@
+{
+  "config": {
+    "dataset": "mnist",
+    "model": "ann",
+    "T": 20,
+    "tau": 20.0,
+    "epochs": 10,
+    "batch": 64,
+    "lr": 0.001,
+    "lr_drop": [
+      8
+    ],
+    "dropout": 0.2,
+    "seed": 0,
+    "limit": 0,
+    "out": "results/ann_mnist.json",
+    "save": ""
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.17333133142890295,
+      "train_acc": 0.9458166666666666,
+      "test_acc": 0.9873,
+      "epoch_seconds": 192.68939955099995
+    },
+    {
+      "epoch": 2,
+      "loss": 0.055836905728403066,
+      "train_acc": 0.9830666666666666,
+      "test_acc": 0.9896,
+      "epoch_seconds": 233.3412894560006
+    },
+    {
+      "epoch": 3,
+      "loss": 0.04081110384646378,
+      "train_acc": 0.9872333333333333,
+      "test_acc": 0.9922,
+      "epoch_seconds": 208.83747260500058
+    },
+    {
+      "epoch": 4,
+      "loss": 0.032985204356851115,
+      "train_acc": 0.9895,
+      "test_acc": 0.9925,
+      "epoch_seconds": 186.47228665799958
+    },
+    {
+      "epoch": 5,
+      "loss": 0.028769386745530114,
+      "train_acc": 0.99125,
+      "test_acc": 0.9927,
+      "epoch_seconds": 845.0183839699985
+    },
+    {
+      "epoch": 6,
+      "loss": 0.024114924013826075,
+      "train_acc": 0.9922166666666666,
+      "test_acc": 0.9922,
+      "epoch_seconds": 239.85688652700082
+    },
+    {
+      "epoch": 7,
+      "loss": 0.02106382705607024,
+      "train_acc": 0.9932,
+      "test_acc": 0.993,
+      "epoch_seconds": 95.25457987899972
+    },
+    {
+      "epoch": 8,
+      "loss": 0.012409294793243719,
+      "train_acc": 0.9961166666666667,
+      "test_acc": 0.9945,
+      "epoch_seconds": 113.94123308400049
+    },
+    {
+      "epoch": 9,
+      "loss": 0.009929824883645367,
+      "train_acc": 0.9967333333333334,
+      "test_acc": 0.9942,
+      "epoch_seconds": 139.46279909100122
+    },
+    {
+      "epoch": 10,
+      "loss": 0.008920890901270677,
+      "train_acc": 0.9973166666666666,
+      "test_acc": 0.9949,
+      "epoch_seconds": 130.70137426099973
+    }
+  ],
+  "final": {
+    "acc": 0.9949
+  },
+  "params": 187500
+}
